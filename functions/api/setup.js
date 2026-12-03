@@ -30,8 +30,8 @@ export async function onRequestPost({ request, env }) {
     await env.DB.batch([
       env.DB.prepare("INSERT INTO admin_users (email, password_hash, password_salt, role, ativo) VALUES (?, ?, ?, 'admin', 1)")
         .bind(email, adminHash, adminSalt),
-      env.DB.prepare("INSERT INTO admin_users (telefone, password_hash, password_salt, role, ativo) VALUES (?, ?, ?, 'owner', 1)")
-        .bind(phone, ownerHash, ownerSalt)
+      env.DB.prepare("INSERT INTO admin_users (email, telefone, password_hash, password_salt, role, ativo) VALUES (?, ?, ?, ?, 'owner', 1)")
+        .bind(`owner+${phone}@phone.local`, phone, ownerHash, ownerSalt)
     ]);
   } catch {
     return json({ error: "Não foi possível criar os acessos. Verifique se os dados já existem." }, 409);
