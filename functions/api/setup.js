@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   const adminPassword = String(body.adminPassword || "");
   const ownerPassword = String(body.ownerPassword || "");
 
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ error: "Informe um e-mail válido para a administradora." }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Informe um e-mail válido para a administradora." }, 400);
   if (phone.length < 10 || phone.length > 15) return json({ error: "Informe um telefone válido com DDD." }, 400);
   if (adminPassword.length < 12 || ownerPassword.length < 12) return json({ error: "As duas senhas precisam ter pelo menos 12 caracteres." }, 400);
 
