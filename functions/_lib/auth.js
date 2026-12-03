@@ -8,7 +8,7 @@ export function json(data, status = 200, headers = {}) {
 }
 
 export function normalizePhone(value) {
-  return String(value || "").replace(/\\D/g, "");
+  return String(value || "").replace(/\D/g, "");
 }
 
 export function normalizeEmail(value) {
